@@ -20,7 +20,10 @@ _model = None
 def _get_model() -> YOLO:
     global _model
     if _model is None:
-        _model = YOLO("yolov8n.pt")  # auto-downloads on first use
+        try:
+            _model = YOLO("yolov8n.pt")
+        except Exception as e:
+            raise FileNotFoundError(f"Vehicle detection model unavailable: {e}")
     return _model
 
 
